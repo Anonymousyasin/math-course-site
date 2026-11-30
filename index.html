@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathVerse — Mathematics Courses</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="logo">
+        <span class="logo-icon">∑</span>
+        <span>MathVerse</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#courses">Subjects</a></li>
+        <li><a href="#levels">Roadmap</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">🌙</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero" id="hero">
+    <div class="hero-bg-shapes" aria-hidden="true">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-badge">Mathematics Curriculum · Subject Directory</span>
+      <h1>Every <span class="gradient-text">Mathematics</span> Subject<br />From Zero to Research</h1>
+      <p class="hero-sub">Browse all mathematics subjects organized by level — from very beginner to ultra advanced. Course lessons coming soon.</p>
+      <div class="hero-actions">
+        <a href="#courses" class="btn btn-primary">Browse Subjects</a>
+        <a href="#levels" class="btn btn-outline">Learning Roadmap</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" id="subjectCountStat" data-count="58">0</span>
+          <p>Subjects</p>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="levelCountStat" data-count="8">0</span>
+          <p>Levels</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== FILTER & SEARCH CONTROLS ===== -->
+  <section class="controls-bar" aria-label="Filter and search subjects">
+    <div class="controls-inner">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          id="subjectSearch"
+          class="search-input"
+          placeholder="Search subjects (e.g. Arithmetic, Algebra, Calculus)..."
+          aria-label="Search math subjects"
+        />
+      </div>
+      <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter by difficulty level">
+        <button class="filter-pill active" data-filter="all" type="button">All Levels</button>
+        <button class="filter-pill" data-filter="1" type="button">1 · Very Beginner</button>
+        <button class="filter-pill" data-filter="2" type="button">2 · Elementary</button>
+        <button class="filter-pill" data-filter="3" type="button">3 · Intermediate</button>
+        <button class="filter-pill" data-filter="4" type="button">4 · Upper Intermediate</button>
+        <button class="filter-pill" data-filter="5" type="button">5 · Advanced</button>
+        <button class="filter-pill" data-filter="6" type="button">6 · Expert</button>
+        <button class="filter-pill" data-filter="7" type="button">7 · Master</button>
+        <button class="filter-pill" data-filter="8" type="button">8 · Ultra Advanced</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COURSES / SUBJECTS SECTION ===== -->
+  <main id="courses">
+
+    <!-- ── LEVEL 1 ── -->
+    <section class="level-section" data-level="1" id="level-1">
+      <div class="level-header">
+        <div class="level-badge beginner">Level 1</div>
+        <h2>Very Beginner</h2>
+      </div>
+      <div class="subjects-grid">
+        <button class="subject-card" type="button" data-subject="counting-and-number-sense">
+          <span class="card-icon" aria-hidden="true">123</span>
+          <h3>Counting &amp; Number Sense</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="arithmetic">
+          <span class="card-icon" aria-hidden="true">+−</span>
+          <h3>Arithmetic</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="fractions-and-decimals">
+          <span class="card-icon" aria-hidden="true">½</span>
+          <h3>Fractions &amp; Decimals</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="percentages">
+          <span class="card-icon" aria-hidden="true">%</span>
+          <h3>Percentages</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="basic-shapes-and-angles">
+          <span class="card-icon" aria-hidden="true">△</span>
+          <h3>Basic Shapes &amp; Angles</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="measurement-and-units">
+          <span class="card-icon" aria-hidden="true">📏</span>
+          <h3>Measurement &amp; Units</h3>
+        </button>
+      </div>
+    </section>
+
+    <!-- ── LEVEL 2 ── -->
+    <section class="level-section" data-level="2" id="level-2">
+      <div class="level-header">
+        <div class="level-badge elementary">Level 2</div>
+        <h2>Elementary</h2>
+      </div>
+      <div class="subjects-grid">
+        <button class="subject-card" type="button" data-subject="integers-and-negative-numbers">
+          <span class="card-icon" aria-hidden="true">±</span>
+          <h3>Integers &amp; Negative Numbers</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="ratios-and-proportions">
+          <span class="card-icon" aria-hidden="true">∶</span>
+          <h3>Ratios &amp; Proportions</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="pre-algebra">
+          <span class="card-icon" aria-hidden="true">x</span>
+          <h3>Pre-Algebra</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="coordinate-plane">
+          <span class="card-icon" aria-hidden="true">(x,y)</span>
+          <h3>Coordinate Plane</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="introductory-statistics">
+          <span class="card-icon" aria-hidden="true">x̄</span>
+          <h3>Introductory Statistics</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="introductory-probability">
+          <span class="card-icon" aria-hidden="true">P</span>
+          <h3>Introductory Probability</h3>
+        </button>
+      </div>
+    </section>
+
+    <!-- ── LEVEL 3 ── -->
+    <section class="level-section" data-level="3" id="level-3">
+      <div class="level-header">
+        <div class="level-badge intermediate">Level 3</div>
+        <h2>Intermediate</h2>
+      </div>
+      <div class="subjects-grid">
+        <button class="subject-card" type="button" data-subject="algebra-1">
+          <span class="card-icon" aria-hidden="true">ax+b</span>
+          <h3>Algebra I</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="euclidean-geometry">
+          <span class="card-icon" aria-hidden="true">∠</span>
+          <h3>Euclidean Geometry</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="algebra-2">
+          <span class="card-icon" aria-hidden="true">x²</span>
+          <h3>Algebra II</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="trigonometry">
+          <span class="card-icon" aria-hidden="true">sin</span>
+          <h3>Trigonometry</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="combinatorics-and-counting">
+          <span class="card-icon" aria-hidden="true">n!</span>
+          <h3>Combinatorics &amp; Counting</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="financial-mathematics">
+          <span class="card-icon" aria-hidden="true">$</span>
+          <h3>Financial Mathematics</h3>
+        </button>
+      </div>
+    </section>
+
+    <!-- ── LEVEL 4 ── -->
+    <section class="level-section" data-level="4" id="level-4">
+      <div class="level-header">
+        <div class="level-badge upper-intermediate">Level 4</div>
+        <h2>Upper Intermediate</h2>
+      </div>
+      <div class="subjects-grid">
+        <button class="subject-card" type="button" data-subject="precalculus">
+          <span class="card-icon" aria-hidden="true">f(x)</span>
+          <h3>Precalculus</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="analytic-geometry">
+          <span class="card-icon" aria-hidden="true">◯</span>
+          <h3>Analytic Geometry</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="vectors-and-matrices">
+          <span class="card-icon" aria-hidden="true">[A]</span>
+          <h3>Vectors &amp; Matrices</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="discrete-mathematics">
+          <span class="card-icon" aria-hidden="true">∈</span>
+          <h3>Discrete Mathematics</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="logic-and-set-theory-basics">
+          <span class="card-icon" aria-hidden="true">∀</span>
+          <h3>Logic &amp; Set Theory Basics</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="sequences-and-series">
+          <span class="card-icon" aria-hidden="true">∑</span>
+          <h3>Sequences &amp; Series</h3>
+        </button>
+      </div>
+    </section>
+
+    <!-- ── LEVEL 5 ── -->
+    <section class="level-section" data-level="5" id="level-5">
+      <div class="level-header">
+        <div class="level-badge advanced">Level 5</div>
+        <h2>Advanced (Undergraduate)</h2>
+      </div>
+      <div class="subjects-grid">
+        <button class="subject-card" type="button" data-subject="calculus-1">
+          <span class="card-icon" aria-hidden="true">d/dx</span>
+          <h3>Calculus I (Differential)</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="calculus-2">
+          <span class="card-icon" aria-hidden="true">∫</span>
+          <h3>Calculus II (Integral)</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="multivariable-calculus">
+          <span class="card-icon" aria-hidden="true">∇</span>
+          <h3>Multivariable Calculus</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="linear-algebra">
+          <span class="card-icon" aria-hidden="true">⟨v,w⟩</span>
+          <h3>Linear Algebra</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="ordinary-differential-equations">
+          <span class="card-icon" aria-hidden="true">y'</span>
+          <h3>Ordinary Differential Equations</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="probability-theory">
+          <span class="card-icon" aria-hidden="true">P(X)</span>
+          <h3>Probability Theory</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="elementary-number-theory">
+          <span class="card-icon" aria-hidden="true">ℤ</span>
+          <h3>Elementary Number Theory</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="mathematical-statistics">
+          <span class="card-icon" aria-hidden="true">σ²</span>
+          <h3>Mathematical Statistics</h3>
+        </button>
+      </div>
+    </section>
+
+    <!-- ── LEVEL 6 ── -->
+    <section class="level-section" data-level="6" id="level-6">
+      <div class="level-header">
+        <div class="level-badge expert">Level 6</div>
+        <h2>Expert (Upper Undergraduate)</h2>
+      </div>
+      <div class="subjects-grid">
+        <button class="subject-card" type="button" data-subject="real-analysis">
+          <span class="card-icon" aria-hidden="true">ℝ</span>
+          <h3>Real Analysis</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="complex-analysis">
+          <span class="card-icon" aria-hidden="true">ℂ</span>
+          <h3>Complex Analysis</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="abstract-algebra">
+          <span class="card-icon" aria-hidden="true">⊕</span>
+          <h3>Abstract Algebra</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="point-set-topology">
+          <span class="card-icon" aria-hidden="true">τ</span>
+          <h3>Point-Set Topology</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="partial-differential-equations">
+          <span class="card-icon" aria-hidden="true">∂</span>
+          <h3>Partial Differential Equations</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="numerical-analysis">
+          <span class="card-icon" aria-hidden="true">≈</span>
+          <h3>Numerical Analysis</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="graph-theory">
+          <span class="card-icon" aria-hidden="true">G(V,E)</span>
+          <h3>Graph Theory</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="mathematical-logic">
+          <span class="card-icon" aria-hidden="true">⊢</span>
+          <h3>Mathematical Logic</h3>
+        </button>
+      </div>
+    </section>
+
+    <!-- ── LEVEL 7 ── -->
+    <section class="level-section" data-level="7" id="level-7">
+      <div class="level-header">
+        <div class="level-badge master">Level 7</div>
+        <h2>Master (Graduate)</h2>
+      </div>
+      <div class="subjects-grid">
+        <button class="subject-card" type="button" data-subject="measure-theory-and-integration">
+          <span class="card-icon" aria-hidden="true">μ</span>
+          <h3>Measure Theory &amp; Integration</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="functional-analysis">
+          <span class="card-icon" aria-hidden="true">‖·‖</span>
+          <h3>Functional Analysis</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="algebraic-topology">
+          <span class="card-icon" aria-hidden="true">π₁</span>
+          <h3>Algebraic Topology</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="differential-geometry">
+          <span class="card-icon" aria-hidden="true">κ</span>
+          <h3>Differential Geometry</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="commutative-algebra">
+          <span class="card-icon" aria-hidden="true">⊗</span>
+          <h3>Commutative Algebra</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="representation-theory">
+          <span class="card-icon" aria-hidden="true">ρ</span>
+          <h3>Representation Theory</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="stochastic-processes">
+          <span class="card-icon" aria-hidden="true">Wₜ</span>
+          <h3>Stochastic Processes</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="optimization-and-variational-calculus">
+          <span class="card-icon" aria-hidden="true">δJ</span>
+          <h3>Optimization &amp; Variational Calculus</h3>
+        </button>
+      </div>
+    </section>
+
+    <!-- ── LEVEL 8 ── -->
+    <section class="level-section" data-level="8" id="level-8">
+      <div class="level-header">
+        <div class="level-badge ultra">Level 8</div>
+        <h2>Ultra Advanced (Research Frontier)</h2>
+      </div>
+      <div class="subjects-grid">
+        <button class="subject-card" type="button" data-subject="algebraic-geometry">
+          <span class="card-icon" aria-hidden="true">Spec</span>
+          <h3>Algebraic Geometry</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="algebraic-number-theory">
+          <span class="card-icon" aria-hidden="true">𝔭</span>
+          <h3>Algebraic Number Theory</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="analytic-number-theory">
+          <span class="card-icon" aria-hidden="true">ζ(s)</span>
+          <h3>Analytic Number Theory</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="homological-algebra">
+          <span class="card-icon" aria-hidden="true">Ext</span>
+          <h3>Homological Algebra</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="category-theory">
+          <span class="card-icon" aria-hidden="true">⇒</span>
+          <h3>Category Theory &amp; ∞-Categories</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="homotopy-type-theory">
+          <span class="card-icon" aria-hidden="true">≃</span>
+          <h3>Homotopy Type Theory</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="symplectic-geometry">
+          <span class="card-icon" aria-hidden="true">ω</span>
+          <h3>Symplectic Geometry</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="operator-algebras">
+          <span class="card-icon" aria-hidden="true">C*</span>
+          <h3>Operator Algebras</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="mathematical-physics">
+          <span class="card-icon" aria-hidden="true">ψ</span>
+          <h3>Mathematical Physics</h3>
+        </button>
+        <button class="subject-card" type="button" data-subject="advanced-set-theory">
+          <span class="card-icon" aria-hidden="true">ℵ</span>
+          <h3>Advanced Set Theory</h3>
+        </button>
+      </div>
+    </section>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <p>No matching subjects found.</p>
+      <button class="btn btn-outline" id="resetFiltersBtn" type="button">Reset Filters</button>
+    </div>
+
+  </main>
+
+  <!-- ===== ROADMAP / LEVELS ===== -->
+  <section class="roadmap" id="levels">
+    <h2>Learning Roadmap</h2>
+    <p class="roadmap-sub">Click any level to jump directly to its subjects</p>
+    <div class="roadmap-track">
+      <button class="roadmap-item" type="button" data-target="level-1">
+        <div class="roadmap-dot beginner"></div>
+        <div class="roadmap-label">
+          <strong>Level 1</strong>
+          <span>Very Beginner</span>
+        </div>
+      </button>
+      <button class="roadmap-item" type="button" data-target="level-2">
+        <div class="roadmap-dot elementary"></div>
+        <div class="roadmap-label">
+          <strong>Level 2</strong>
+          <span>Elementary</span>
+        </div>
+      </button>
+      <button class="roadmap-item" type="button" data-target="level-3">
+        <div class="roadmap-dot intermediate"></div>
+        <div class="roadmap-label">
+          <strong>Level 3</strong>
+          <span>Intermediate</span>
+        </div>
+      </button>
+      <button class="roadmap-item" type="button" data-target="level-4">
+        <div class="roadmap-dot upper-intermediate"></div>
+        <div class="roadmap-label">
+          <strong>Level 4</strong>
+          <span>Upper Intermediate</span>
+        </div>
+      </button>
+      <button class="roadmap-item" type="button" data-target="level-5">
+        <div class="roadmap-dot advanced"></div>
+        <div class="roadmap-label">
+          <strong>Level 5</strong>
+          <span>Advanced (Undergraduate)</span>
+        </div>
+      </button>
+      <button class="roadmap-item" type="button" data-target="level-6">
+        <div class="roadmap-dot expert"></div>
+        <div class="roadmap-label">
+          <strong>Level 6</strong>
+          <span>Expert (Upper Undergraduate)</span>
+        </div>
+      </button>
+      <button class="roadmap-item" type="button" data-target="level-7">
+        <div class="roadmap-dot master"></div>
+        <div class="roadmap-label">
+          <strong>Level 7</strong>
+          <span>Master (Graduate)</span>
+        </div>
+      </button>
+      <button class="roadmap-item" type="button" data-target="level-8">
+        <div class="roadmap-dot ultra"></div>
+        <div class="roadmap-label">
+          <strong>Level 8</strong>
+          <span>Ultra Advanced (Research Frontier)</span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>&copy; 2026 MathVerse · <a href="https://github.com/Anonymousyasin/math-course-site" target="_blank" rel="noopener noreferrer">GitHub Repository</a></p>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Mobile nav overlay -->
+  <div class="mobile-nav-overlay" id="mobileNav" aria-hidden="true">
+    <button class="close-mobile" id="closeMobile" aria-label="Close menu">✕</button>
+    <ul>
+      <li><a href="#courses">Subjects</a></li>
+      <li><a href="#levels">Roadmap</a></li>
+    </ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
